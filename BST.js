@@ -78,7 +78,17 @@ class Tree{
         return curr
     }
     find(value){
-
+        if(this.root===null)return null
+        if(this.root.data===value)return this.root
+        let curr=this.root
+        while(curr!=null){
+            if(curr.data===value)return curr
+            if(curr.data<value)
+                curr=curr.rightNode
+            else
+                curr=curr.leftNode
+        }
+        return null
     }
     levelOrderForEach(callback){
 

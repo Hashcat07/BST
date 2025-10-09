@@ -118,8 +118,12 @@ class Tree{
         this.inOrderForEach(node.leftNode,callback)
         this.inOrderForEach(node.rightNode,callback)    
     }
-    postOrderForEach(callback){
-
+    postOrderForEach(node=this.root,callback){
+        if(typeof callback !=='function')throw new Error('Callback Expected')
+        if(node===null)return
+        this.inOrderForEach(node.leftNode,callback)
+        this.inOrderForEach(node.rightNode,callback)
+        callback(node.data)
     }
     height(value){
 

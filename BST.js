@@ -4,34 +4,34 @@ class node{
         this.data=data
         this.leftNode=null
         this.rightNode=null
-        this.mergeSort=new mergeSort()
     }
 }
 
 class Tree{
     constructor(array=[]){
-        // this.array=[]
         this.root=this.buildTree(array)
     }
 
     buildTree(array){
-        let array=mergeSort(array)
-        this.buildTreeRecur(array)
+        let set=new Set(array)
+        let arr=[...set]
+        let sortedArray=mergeSort(arr)
+        return this.buildTreeRecur(0,sortedArray,sortedArray.length-1)
     }
     buildTreeRecur(start,arr,end){
         if(start>end)return null
 
-        let mid=(end-start)/2
+        let mid=Math.floor((start+end)/2)
         
         let root=new node(arr[mid])
 
-        root.leftNode=this.buildTreeRecur(0,arr,mid-1)
+        root.leftNode=this.buildTreeRecur(start,arr,mid-1)
         root.rightNode=this.buildTreeRecur(mid+1,arr,arr.length-1)
 
         return root
     }
     insert(value){
-        if(this.root.null){
+        if(this.root===null){
             this.root=new node(value)
         return
     }
@@ -94,7 +94,7 @@ class Tree{
         if(typeof callback!=='function')throw new Error('Callback Expected')
         let queue=[]
         if(this.root===null)return null
-        if(this.root)queue.push(root)
+        if(this.root)queue.push(this.root)
         
         while(queue.length!=0){
             callback(queue[0])
@@ -104,25 +104,25 @@ class Tree{
         }
         
     }   
-    inOrderForEach(node=this.root,callback){
+    inOrderForEach(callback,node=this.root){
         if(typeof callback !=='function')throw new Error('Callback Expected')
         if(node===null)return
-        this.inOrderForEach(node.leftNode,callback)
+        this.inOrderForEach(callback,node.leftNode)
         callback(node.data)
-        this.inOrderForEach(node.rightNode,callback)    
+        this.inOrderForEach(callback,node.rightNode)    
     }
-    preorderForEach(node=this.root,callback){
+    preOrderForEach(callback,node=this.root){
         if(typeof callback !=='function')throw new Error('Callback Expected')
         if(node===null)return
         callback(node.data)
-        this.inOrderForEach(node.leftNode,callback)
-        this.inOrderForEach(node.rightNode,callback)    
+        this.preOrderForEach(callback,node.leftNode)
+        this.preOrderForEach(callback,node.rightNode)    
     }
-    postOrderForEach(node=this.root,callback){
+    postOrderForEach(callback,node=this.root){
         if(typeof callback !=='function')throw new Error('Callback Expected')
         if(node===null)return
-        this.inOrderForEach(node.leftNode,callback)
-        this.inOrderForEach(node.rightNode,callback)
+        this.postOrderForEach(callback,node.leftNode)
+        this.postOrderForEach(callback,node.rightNode)
         callback(node.data)
     }
     height(value){
@@ -131,7 +131,7 @@ class Tree{
         function nodeHeight(node){
             if(node===null)return -1
             let leftSide=nodeHeight(node.leftNode)
-            let rightSide=nodeHeight(node.rightSide)
+            let rightSide=nodeHeight(node.rightNode)
             return Math.max(leftSide,rightSide)+1
         }
         return nodeHeight(node)
@@ -165,9 +165,10 @@ class Tree{
     }
     rebalance(){
         let newArr=[]
-        this.inOrderForEach((node)=>{
-            newArr.push(node)
+        this.inOrderForEach((value)=>{
+            newArr.push(value)
         })
+        console.log(newArr)
         this.root=this.buildTree(newArr)
     }
 }

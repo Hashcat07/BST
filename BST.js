@@ -31,7 +31,27 @@ class Tree{
         return root
     }
     insert(value){
-
+        if(this.root.null){
+            this.root=new node(value)
+        return
+    }
+        if(this.root.data===value)
+            return null
+        let parent
+        let curr=this.root
+        while(curr!=null){
+            parent=curr
+            if(curr.data===value)
+                return null
+            if(curr.data<value){
+                curr=curr.rightNode
+                continue}
+            curr=curr.leftNode
+        }
+        if(parent.data<value)
+            parent.rightNode=new node(value)
+        else
+            parent.leftNode=new node(value)
     }
     deleteItem(){
 

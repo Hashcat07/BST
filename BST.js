@@ -111,8 +111,12 @@ class Tree{
         callback(node.data)
         this.inOrderForEach(node.rightNode,callback)    
     }
-    preorderForEach(callback){
-    
+    preorderForEach(node=this.root,callback){
+        if(typeof callback !=='function')throw new Error('Callback Expected')
+        if(node===null)return
+        callback(node.data)
+        this.inOrderForEach(node.leftNode,callback)
+        this.inOrderForEach(node.rightNode,callback)    
     }
     postOrderForEach(callback){
 

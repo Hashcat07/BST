@@ -91,8 +91,19 @@ class Tree{
         return null
     }
     levelOrderForEach(callback){
-
-    }
+        if(typeof callback!=='function')throw new Error('Callback Expected')
+        let queue=[]
+        if(this.root===null)return null
+        if(this.root)queue.push(root)
+        
+        while(queue.length!=0){
+            callback(queue[0])
+            if(queue[0].leftNode!==null)queue.push(queue[0].leftNode)
+            if(queue[0].rightNode!==null)queue.push(queue[0].rightNode)
+            queue.shift()
+        }
+        
+    }   
     inOrderForEach(callback){
 
     }

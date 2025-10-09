@@ -126,7 +126,15 @@ class Tree{
         callback(node.data)
     }
     height(value){
-
+        let node=this.find(value)
+        if(!node)return null
+        function nodeHeight(node){
+            if(node===null)return -1
+            let leftSide=nodeHeight(node.leftNode)
+            let rightSide=nodeHeight(node.rightSide)
+            return Math.max(leftSide,rightSide)+1
+        }
+        return nodeHeight(node)
     }
     depth(vaule){
 

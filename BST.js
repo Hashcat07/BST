@@ -53,8 +53,29 @@ class Tree{
         else
             parent.leftNode=new node(value)
     }
-    deleteItem(){
-
+    deleteItem(root=this.root,value){
+        if(root===null)
+            return null
+        if(root.data<value)
+            root.rightNode=this.deleteItem(root.rightNode,value)
+        else if(root.data>value)
+            root.leftNode=this.deleteItem(root.leftNode,value)
+        else{
+            if(root.leftNode===null)return root.rightNode
+            if(root.rightNode===null)return root.leftNode
+            if(root.leftNode&&root.rightNode)
+            {
+                let succ=this.finsSucc(root)
+                root.data=succ.data
+                root.rightNode=this.deleteItem(root.rightNode,root.data)
+            }}
+        return root
+    }
+    finsSucc(node){
+        let curr=node.rightNode
+        while(curr&&curr.leftNode!=null)
+            curr=curr.leftNode
+        return curr
     }
     find(value){
 

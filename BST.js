@@ -136,8 +136,21 @@ class Tree{
         }
         return nodeHeight(node)
     }
-    depth(vaule){
-
+    depth(value){
+        let node=this.find(value)
+        if(!node)return null
+        let curr=this.root
+        let depth=0
+        while(curr!=null)
+        {
+            if(curr.data===node.data)return depth
+            if(curr.data<node.data)
+                curr=curr.rightNode
+            else
+                curr=curr.leftNode
+            depth++
+        }
+        return depth
     }
     isBalanced(){
 

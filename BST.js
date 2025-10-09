@@ -164,6 +164,10 @@ class Tree{
         return true
     }
     rebalance(){
-        
+        let newArr=[]
+        this.inOrderForEach((node)=>{
+            newArr.push(node)
+        })
+        this.root=this.buildTree(newArr)
     }
 }

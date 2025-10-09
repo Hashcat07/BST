@@ -152,8 +152,16 @@ class Tree{
         }
         return depth
     }
-    isBalanced(){
+    isBalanced(node=this.root){
+        if(node===null)return true
 
+        if(!this.isBalanced(node.leftNode)||!this.isBalanced(node.rightNode))return false
+        let rightHeight=this.height(node.rightNode)
+        let leftHeight=this.height(node.leftNode)
+        let balanceFactor=leftHeight-rightHeight
+        if(Math.abs(balanceFactor)>1)
+            return false
+        return true
     }
     rebalance(){
         
